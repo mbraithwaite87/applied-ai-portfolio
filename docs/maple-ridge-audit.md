@@ -1,31 +1,31 @@
 # Maple Ridge — Evidence and Public Release Audit
 
-**Audit status:** Evidence review started; source-level verification **not yet performed**.
+**Audit status:** Source archive received and inspected on December 30, 2026; reproduction in the pinned environment and public-release approval remain outstanding.
 
-**Reviewed source material:** Matthew Braithwaite, *Final Project Report — Maple Ridge Loan-Risk Service* (October 29, 2026), and the earlier project README.
+**Reviewed source material:** Matthew Braithwaite, *Final Project Report — Maple Ridge Loan-Risk Service* (October 29, 2026), the earlier README, and the uploaded `Braithwaite-Matthew-FP.zip` (25 files; about 3.28 MB expanded). No source files or datasets have been uploaded to GitHub.
 
 **Evidence notation**
 
 - **R — Reported:** Described in the submitted report or README, not independently rerun in this portfolio audit.
-- **V — Verified:** Confirmed against source, reproducible execution, or retained artifact. Nothing is V yet.
+- **V — Source-verified:** Confirmed directly against the archived source or configuration. Functional execution is tracked separately.
 - **P — Proposed:** Enhancement, not part of the established baseline.
-- **B — Blocked:** Cannot verify without original project files or permissions.
+- **B — Blocked:** Cannot verify until environmental compatibility or publication permissions are established.
 
 ## Claimed capabilities requiring source verification
 
 | Capability | Status | Next evidence |
 | --- | --- | --- |
-| Python 3.10 / scikit-learn 1.7.2 environment | R | Inspect pinned dependencies and reproduce local install |
-| FastAPI endpoints `/health`, `/version`, `/predict`, `/predict/batch` | R | Inspect routes, run synthetic HTTP requests |
-| Pydantic input validation / HTTP 422 | R | Inspect schemas, run invalid and boundary requests |
-| Configurable `MAX_BATCH` / HTTP 413 | R | Inspect code and run batch-limit demonstration |
-| Unavailable model / HTTP 503 | R | Inspect startup behaviour; test missing or mismatched artifacts |
-| Model and metadata loading / feature-order checks | R | Inspect service and artifacts |
-| Logistic regression pipeline and threshold selection | R | Reproduce notebooks and metrics with permitted data |
-| pytest unit and API tests | R | Run suite and inspect assertion quality |
-| Postman collection | R | Inspect exported collection and rerun |
-| Docker local operation | R | Build image and verify logs/readiness |
-| Privacy-conscious diagnostic logging | R | Inspect code and verify no applicant fields in logs |
+| Python 3.10 / scikit-learn 1.7.2 environment | V (pinned only) | Reproduce in Python 3.10 with exact pinned requirements |
+| FastAPI endpoints `/health`, `/version`, `/predict`, `/predict/batch` | V (source) | Rerun synthetic HTTP checks in pinned environment |
+| Pydantic input validation / HTTP 422 | V (source) | Exercise negative and boundary inputs in pinned environment |
+| Configurable `MAX_BATCH` / HTTP 413 | V (source) | Rerun configuration/limit demonstration |
+| Unavailable model / HTTP 503 | V (source) | Rerun failure-mode tests in pinned environment |
+| Model and metadata loading / feature-order checks | V (source) | Verify in pinned environment |
+| Logistic regression pipeline and threshold selection | V (metadata/notebooks) | Reproduce notebooks and metrics with permitted data |
+| pytest unit and API tests | V (source); B (portable execution) | 22 pass, 7 fail in mismatched Python 3.13/scikit-learn 1.8 environment; rerun on 3.10/1.7.2 |
+| Postman collection | V (file present) | Rerun against pinned-runtime container |
+| Docker local operation | V (Dockerfile present); R (historical demo) | Build and verify actual container |
+| Privacy-conscious diagnostic logging | V (source) | Verify via runtime log assertions in pinned environment |
 | GitHub Actions CI/CD | P | Design after baseline verification |
 | Playwright API tests with TypeScript | P | Add only if they demonstrate a distinct contract-testing benefit |
 | Cloud Run deployment | B | No evidence in the reviewed final report; do not advertise |
@@ -38,6 +38,17 @@
 - Local benchmark: median single-request response **14.8 ms**, p95 **30.0 ms**; around **83 requests/second** with five concurrent clients.
 
 These belong in the interview case study only with their provenance, environment, and reproduction caveat. Do not treat local benchmark measurements as production capacity guarantees.
+
+## Source archive findings — December 30, 2026
+
+- ZIP integrity check passed: **25 entries**, approximately **3.28 MB uncompressed**.
+- Source includes FastAPI app modules, two pytest test files, Dockerfile, pinned requirements, three notebooks, Postman collection, trained model/metadata, two CSV files, and submitted report.
+- Python code passed an **AST syntax parse**; this does not prove runtime behaviour.
+- The archive includes **25,375-row raw** and **25,000-row cleaned** loan-application CSV files. The raw file contains an application ID, applicant age, and financial data fields; treat both datasets as **restricted pending provenance/publication review**.
+- The archive contains `.env.example` but **no real `.env` file**. The user also has a separate local `loan-risk-override.env` shown in a screenshot; do not stage or publish it.
+- There is **no `.gitignore`** in the archive; create an appropriate ignore policy before initializing a public source repository.
+- Initial pytest execution under the available analysis runtime (**Python 3.13.5, scikit-learn 1.8.0**) resulted in **22 passed / 7 failed / 30 warnings**. All seven failures converged on the same incompatible deserialized `SimpleImputer` attribute (`_fill_dtype`), consistent with loading the original scikit-learn **1.7.2** model artifact under an incompatible version. **Do not diagnose this as seven independent product defects.**
+- Reproducing the baseline with **Python 3.10 and scikit-learn 1.7.2**, as pinned by the project, is the next verification step. No source code was changed for this test.
 
 ## High-priority QA review cases
 
@@ -52,7 +63,7 @@ These belong in the interview case study only with their provenance, environment
 
 ## Publication checklist (blocking)
 
-- [ ] Confirm instructor/course permission for redistribution of source, starter files, model artifacts, and datasets.
+- [ ] Confirm instructor/course permission for redistribution of source, starter files, model artifacts, and datasets (rights currently unknown).
 - [ ] Exclude original applicant-level records unless explicitly permitted; use synthetic examples.
 - [ ] Inspect notebooks, notebook outputs, screenshots, and reports for sensitive records and absolute local paths.
 - [ ] Check all current and historical tracked files for secrets, keys, personal data, and private configuration.
