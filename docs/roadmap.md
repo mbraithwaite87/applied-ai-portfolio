@@ -6,7 +6,7 @@
 
 ## Priority 0 — Release gate (must happen before publishing the Maple Ridge source)
 
-- [ ] **PORT-005** Obtain the exact completed Maple Ridge source folder or submission archive; inventory files and versions.
+- [x] **PORT-005** Obtain the completed Maple Ridge submission archive and inventory its 25 files (December 30, 2026).
 - [ ] **PORT-006** Verify academic/publication rights and inspect data, models, fixtures, notebook outputs, logs, environment files, Git history, and dependencies for sensitive or restricted content.
 - [ ] **PORT-007** Run the project unchanged in the documented environment and record evidence: startup, `/health`, `/docs`, representative synthetic `/predict` and `/predict/batch` calls, pytest, Postman, and Docker.
 - [ ] **PORT-008** Compare source implementation against the final project report and update the evidence matrix. Treat any conflicting claims as unverified.
@@ -46,7 +46,7 @@ For the Maple Ridge source, preserve the course submission as an immutable basel
 
 ## Current known limitations
 
-- No Maple Ridge source repository was found among the currently connected GitHub repositories during the initial audit.
-- The final report and earlier README provide design and historical evidence, **not** proof that the exact source still executes today.
+- The Maple Ridge source archive has now been recovered privately, but no public application source repository has been created.
+- Source inspection confirms several API features. Initial test execution in Python 3.13/scikit-learn 1.8 gave 22 passing and seven failing tests caused by a model-version compatibility error. Reproduce in the pinned Python 3.10/scikit-learn 1.7.2 environment before declaring an executable baseline.
 - The report documents a **local Docker** demonstration. Do not claim Cloud Run deployment without separate evidence.
 - Publication rights for provided datasets, starter materials, and model artifacts must be reviewed before any public upload.
