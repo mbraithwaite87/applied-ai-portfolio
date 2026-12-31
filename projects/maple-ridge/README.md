@@ -86,7 +86,17 @@ See [verification evidence](docs/qa-evidence.md) and the [synthetic Postman coll
 
 ## Deployment
 
-The top-level portfolio repository includes `render.yaml`, allowing this project to be deployed as a Render web service using the Dockerfile in this folder. Deployment to Render requires an account authorization and a successful cloud build; a GitHub repository alone is **not a hosted running API**. Free services may sleep when idle.
+The Maple Ridge synthetic demonstration is hosted on Render as a Dockerized FastAPI web service.
+
+- [Interactive API documentation](https://maple-ridge-loan-risk-demo.onrender.com/docs)
+- [Application health](https://maple-ridge-loan-risk-demo.onrender.com/health)
+- [Version information](https://maple-ridge-loan-risk-demo.onrender.com/version)
+
+Infrastructure configuration is maintained in `render.yaml`.
+Deployments are manually controlled following code review and successful CI verification.
+
+The free hosting instance may suspend after inactivity.
+Allow approximately one minute for the initial request.
 
 ## Limitations
 

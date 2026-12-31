@@ -19,7 +19,20 @@ A decision-support service developed for Vanier College's AI Model Deployment co
 
 The submitted project report describes a FastAPI inference service, structured request validation, single and batch predictions, automated unit/API tests, Postman verification, and containerized local execution.
 
-**[Explore the runnable synthetic-data demonstration](projects/maple-ridge/README.md).** It contains source, automated API/unit tests, container setup, CI and a Render deployment blueprint. The original course dataset and trained model remain private; synthetic demo predictions are not validated for real lending decisions. Local verification: 29 tests passed with Python 3.13/scikit-learn 1.8; pinned Python 3.10/scikit-learn 1.7.2 CI requires separate confirmation.
+**[Launch the live API demonstration](https://maple-ridge-loan-risk-demo.onrender.com/docs)** |
+**[Explore the source code and documentation](projects/maple-ridge/)**
+
+The demonstration is deployed on Render using Docker and a synthetic machine learning model.
+
+- Local pytest regression: 29/29 passed
+- Local Postman API regression: 12/12 passed
+- Cloud Postman API regression: 12/12 passed
+- GitHub Actions CI: Passing
+
+The free hosting instance may take approximately one minute to respond after inactivity.
+
+The original course dataset and trained model remain private.
+Synthetic demo predictions are not validated for real lending decisions.
 
 ## Engineering approach
 
