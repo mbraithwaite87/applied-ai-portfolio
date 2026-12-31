@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "e6428273-0678-4568-88b0-017d072cbec5",
+    "name": "Maple Ridge \u2014 Synthetic API Contract Checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59188769",
+    "_collection_link": "https://go.postman.co/collection/59188769-e6428273-0678-4568-88b0-017d072cbec5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "/health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Health endpoint returns HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Prediction service is ready\", function () {\r\n    const response = pm.response.json();\r\n\r\n    pm.expect(response.status).to.eql(\"ready\");\r\n    pm.expect(response.model_loaded).to.eql(true);\r\n    pm.expect(response.model_version).to.eql(1);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/predict",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "\r\npm.test(\"Prediction returns HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Prediction response follows API contract\", function () {\r\n    const response = pm.response.json();\r\n\r\n    pm.expect(response.request_id).to.be.a(\"string\").and.not.empty;\r\n    pm.expect(response.default_prediction).to.eql(\"low-risk\");\r\n    pm.expect(response.default_probability).to.be.within(0, 0.25);\r\n    pm.expect(response.model_version).to.eql(1);\r\n    pm.expect(response.threshold_used).to.eql(0.25);\r\n});\r\n\r\npm.test(\"Probability is within valid range\", function () {\r\n    const response = pm.response.json();\r\n\r\n    pm.expect(response.default_probability).to.be.within(0, 1);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\n{\n  \"employment_status\": \"employed\",\n  \"annual_income\": 55000,\n  \"credit_score\": 700,\n  \"debt_to_income_pct\": 25.5,\n  \"home_ownership\": \"rent\",\n  \"previous_defaults\": 0\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/predict",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Credit Score - HTTP 422",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid application returns HTTP 422\", function () {\r\n    pm.response.to.have.status(422);\r\n});\r\n\r\npm.test(\"Validation identifies the credit score\", function () {\r\n    const response = pm.response.json();\r\n    const error = response.detail[0];\r\n\r\n    pm.expect(error.loc).to.eql([\"body\", \"credit_score\"]);\r\n    pm.expect(error.type).to.eql(\"less_than_equal\");\r\n});\r\n\r\npm.test(\"Credit score maximum is enforced\", function () {\r\n    const response = pm.response.json();\r\n    const error = response.detail[0];\r\n\r\n    pm.expect(error.input).to.eql(851);\r\n    pm.expect(error.ctx.le).to.eql(850);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\n{\n  \"employment_status\": \"employed\",\n  \"annual_income\": 55000,\n  \"credit_score\": 851,\n  \"debt_to_income_pct\": 25.5,\n  \"home_ownership\": \"rent\",\n  \"previous_defaults\": 0\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/predict",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Batch Prediction - POST /predict/batch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Batch prediction returns HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Batch response follows API contract\", function () {\r\n    const response = pm.response.json();\r\n\r\n    pm.expect(response.request_id).to.be.a(\"string\").and.not.empty;\r\n    pm.expect(response.count).to.eql(2);\r\n    pm.expect(response.model_version).to.eql(1);\r\n    pm.expect(response.threshold_used).to.eql(0.25);\r\n    pm.expect(response.predictions).to.be.an(\"array\").with.lengthOf(2);\r\n});\r\n\r\npm.test(\"Both applicants receive correct predictions\", function () {\r\n    const response = pm.response.json();\r\n\r\n    pm.expect(response.predictions[0].default_prediction).to.eql(\"low-risk\");\r\n    pm.expect(response.predictions[0].default_probability).to.be.within(0, 0.25);\r\n\r\n    pm.expect(response.predictions[1].default_prediction).to.eql(\"high-risk\");\r\n    pm.expect(response.predictions[1].default_probability).to.be.within(0.25, 1);\r\n});\r\n\r\npm.test(\"All prediction probabilities are valid\", function () {\r\n    const response = pm.response.json();\r\n\r\n    response.predictions.forEach(function (prediction) {\r\n        pm.expect(prediction.default_probability).to.be.within(0, 1);\r\n    });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n  {\r\n    \"employment_status\": \"employed\",\r\n    \"annual_income\": 55000,\r\n    \"credit_score\": 700,\r\n    \"debt_to_income_pct\": 25.5,\r\n    \"home_ownership\": \"rent\",\r\n    \"previous_defaults\": 0\r\n  },\r\n  {\r\n    \"employment_status\": \"self-employed\",\r\n    \"annual_income\": 35000,\r\n    \"credit_score\": 550,\r\n    \"debt_to_income_pct\": 45.0,\r\n    \"home_ownership\": \"mortgage\",\r\n    \"previous_defaults\": 2\r\n  }\r\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/predict/batch",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "predict",
+            "batch"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}

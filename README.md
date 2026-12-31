@@ -10,7 +10,7 @@ My background in quality engineering informs how I design and validate software:
 
 | Project | Focus | Status |
 | --- | --- | --- |
-| **Maple Ridge Loan-Risk API** | Python, FastAPI, scikit-learn, Pydantic, pytest, Postman, Docker | Academic project completed; source and evidence being prepared for public release |
+| **[Maple Ridge Loan-Risk API](projects/maple-ridge/)** | Python, FastAPI, scikit-learn, Pydantic, pytest, Docker | Public synthetic-data demo; original course model remains private |
 | **[Boréal Marché](https://github.com/mbraithwaite87/boreal-reco-MatthewBraithwaite)** | Python, association-rule recommendations, Streamlit | Existing project repository; portfolio case study planned |
 
 ### Maple Ridge — Loan-Risk Prediction API
@@ -19,7 +19,7 @@ A decision-support service developed for Vanier College's AI Model Deployment co
 
 The submitted project report describes a FastAPI inference service, structured request validation, single and batch predictions, automated unit/API tests, Postman verification, and containerized local execution.
 
-**Public source release is pending a code-level verification, reproducibility check, and security/licensing review.** Reported test and performance results will not be presented as freshly verified until rerun.
+**[Explore the runnable synthetic-data demonstration](projects/maple-ridge/README.md).** It contains source, automated API/unit tests, container setup, CI and a Render deployment blueprint. The original course dataset and trained model remain private; synthetic demo predictions are not validated for real lending decisions. Local verification: 29 tests passed with Python 3.13/scikit-learn 1.8; pinned Python 3.10/scikit-learn 1.7.2 CI requires separate confirmation.
 
 ## Engineering approach
 
