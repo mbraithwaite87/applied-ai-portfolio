@@ -49,7 +49,13 @@ This repository contains the portfolio presentation and case studies. Individual
 - [Prioritized interview-readiness roadmap](docs/roadmap.md)
 - [Maple Ridge evidence and release audit](docs/maple-ridge-audit.md)
 
-The portfolio website and visual identity will be designed in a later phase, after the project evidence and requirements are established.
+## Professional Portfolio Website
+
+Portfolio v1.1 introduces a responsive static website featuring the Midnight visual identity, professional profile, technical competencies, featured projects, and verified engineering evidence.
+
+Built with HTML5 and CSS3 and designed for GitHub Pages deployment.
+
+[View the professional portfolio](https://mbraithwaite87.github.io/applied-ai-portfolio/)
 
 ## Connect
 
