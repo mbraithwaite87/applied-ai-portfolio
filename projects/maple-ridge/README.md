@@ -74,9 +74,13 @@ Model generation must be rerun in the chosen Python/scikit-learn environment. Jo
 - Diagnostic logging uses request IDs and model outputs; applicant input fields should not be logged.
 - The classification threshold of 0.25 is a **demo setting** copied from the course design, not a calibrated business threshold for the synthetic model.
 
+For an architecture diagram, see [docs/architecture.md](docs/architecture.md). For a five-minute rehearsal, see [docs/interview-demo.md](docs/interview-demo.md).
+
 ## Testing and quality
 
 Run `python -m pytest tests -v` after generating the model. Tests cover endpoint status, response contracts, boundary rejection, model unavailability, batch enforcement, and logging privacy. CI builds the synthetic artifact from scratch before running pytest. Assertions referencing the exact historical course-model probabilities have been adapted to verify demo-model contracts and relative risk outcomes.
+
+See [verification evidence](docs/qa-evidence.md) and the [synthetic Postman collection](postman/maple-ridge-synthetic.postman_collection.json).
 
 **Portfolio context:** The original 2026 coursework documented a separate model with evaluated precision/recall and 29 passing tests. Those numbers **do not apply** to the independently generated demonstration model. The public repo keeps the authentic service architecture while protecting unavailable publication rights.
 
