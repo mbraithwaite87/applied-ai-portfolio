@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: maple-ridge-loan-risk-demo
+    runtime: docker
+    plan: free
+    rootDir: projects/maple-ridge
+    healthCheckPath: /health
+    envVars:
+      - key: MAX_BATCH
+        value: '500'
