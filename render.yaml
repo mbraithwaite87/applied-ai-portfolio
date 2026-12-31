@@ -8,3 +8,4 @@ services:
     envVars:
       - key: MAX_BATCH
         value: '500'
+    autoDeployTrigger: 'off'
