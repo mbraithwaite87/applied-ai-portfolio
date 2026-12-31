@@ -7,9 +7,11 @@ API_VERSION = "1.0"
 
 # Title, version, description
 app = FastAPI(
-    title="Loan Default Risk Prediction API",
+    title="Maple Ridge — Loan Risk API Demo",
     version=API_VERSION,
-    description="A machine learning API for predicting loan default risk using logistic regression."
+    description=(
+        "Educational demonstration using a synthetic machine learning model. Do not submit real applicant data or use predictions for lending decisions."
+    )
 )
 
 service.load_artifacts()
